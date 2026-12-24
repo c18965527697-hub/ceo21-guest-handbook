@@ -1,5 +1,5 @@
 'use strict';
-let data = [], currentDay = 0, activeView = 'schedule', toastTimer;
+let data = [], currentDay = 0, activeView = 'guide', toastTimer;
 const $=id=>document.getElementById(id);
 const dayTabs=[...document.querySelectorAll('[data-day]')];
 const navButtons=[...document.querySelectorAll('.nav-btn')];
@@ -16,7 +16,7 @@ function renderDay(index,focus=false){
  if(focus)dayTabs[index].focus({preventScroll:true});
 }
 function showTab(view,scroll=true){
- if(!['schedule','guide','contacts'].includes(view))return;
+ if(!['guide','schedule','contacts'].includes(view))return;
  activeView=view;document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==view);
  navButtons.forEach(btn=>{const selected=btn.dataset.view===view;btn.classList.toggle('active',selected);if(selected)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
  if(scroll)$('main').scrollIntoView({behavior:'smooth',block:'start'});
